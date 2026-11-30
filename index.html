@@ -53,6 +53,8 @@
   @media (prefers-reduced-motion: reduce) { [data-gira] { animation: none !important; } }
   @media (max-width: 1080px) { [data-desk] { display:none !important; } [data-mob] { display:flex !important; } }
   @media (max-width: 420px) { [data-brandsub] { display:none !important; } }
+  @media (min-width: 1081px) { [data-menupanel] { display:none !important; } }
+  [data-menupanel] a:hover { background:var(--surf2); }
 </style>
 </helmet>
 
@@ -71,9 +73,9 @@
       </a>
       <nav data-desk="" style="display:flex;gap:clamp(14px,2vw,26px);margin-left:auto;font-size:14.5px;font-weight:500;white-space:nowrap">
         <a href="#inicio" style="color:var(--txt2)" style-hover="color:var(--txt)">Inicio</a>
-        <a href="#ecosistema" style="color:var(--txt2)" style-hover="color:var(--txt)">Ecosistema</a>
+        <a href="#ecosistema" style="color:var(--txt2)" style-hover="color:var(--txt)">Servicios</a>
         <a href="#soluciones" style="color:var(--txt2)" style-hover="color:var(--txt)">Soluciones</a>
-        <a href="#ley" style="color:var(--txt2)" style-hover="color:var(--txt)">Ley 21.719</a>
+        <a href="#ley" style="color:var(--txt2)" style-hover="color:var(--txt)">Ley de datos</a>
         <a href="#contacto" style="color:var(--txt2)" style-hover="color:var(--txt)">Contacto</a>
       </nav>
       <a href="#contacto" data-desk="" style="margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;padding:11px 20px;border-radius:10px;white-space:nowrap;flex:0 0 auto" style-hover="background:#1d4ed8">
@@ -93,13 +95,14 @@
       </button>
     </div>
     <sc-if value="{{ menuAbierto }}" hint-placeholder-val="{{ false }}">
-      <div style="border-top:1px solid var(--line);background:var(--surf);padding:14px clamp(16px,4vw,32px) 20px;display:flex;flex-direction:column;gap:2px">
-        <a href="#ecosistema" onClick="{{ cerrarMenu }}" style="color:var(--txt);padding:11px 0;font-weight:500;border-bottom:1px solid var(--line)">Ecosistema</a>
-        <a href="#soluciones" onClick="{{ cerrarMenu }}" style="color:var(--txt);padding:11px 0;font-weight:500;border-bottom:1px solid var(--line)">Soluciones</a>
-        <a href="#ley" onClick="{{ cerrarMenu }}" style="color:var(--txt);padding:11px 0;font-weight:500;border-bottom:1px solid var(--line)">Ley 21.719</a>
-        <a href="#contacto" onClick="{{ cerrarMenu }}" style="color:var(--txt);padding:11px 0;font-weight:500">Contacto</a>
-        <a href="#contacto" onClick="{{ cerrarMenu }}" style="margin-top:10px;text-align:center;background:var(--brand);color:#fff;font-weight:600;padding:13px 20px;border-radius:10px">Agendar diagnóstico gratis</a>
-      </div>
+      <nav data-menupanel="" aria-label="Menú" style="position:absolute;top:calc(100% + 6px);right:clamp(16px,4vw,32px);width:min(240px,calc(100vw - 32px));background:var(--surf);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.35);padding:8px;display:flex;flex-direction:column">
+        <a href="#inicio" onClick="{{ cerrarMenu }}" style="color:var(--txt);padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500">Inicio</a>
+        <a href="#ecosistema" onClick="{{ cerrarMenu }}" style="color:var(--txt);padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500">Servicios</a>
+        <a href="#soluciones" onClick="{{ cerrarMenu }}" style="color:var(--txt);padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500">Soluciones</a>
+        <a href="#ley" onClick="{{ cerrarMenu }}" style="color:var(--txt);padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500">Ley de datos</a>
+        <a href="#contacto" onClick="{{ cerrarMenu }}" style="color:var(--txt);padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500">Contacto</a>
+        <a href="#diagnostico" onClick="{{ cerrarMenu }}" style="margin-top:6px;text-align:center;background:var(--brand);color:#fff;font-weight:600;font-size:14px;padding:11px 14px;border-radius:10px">Diagnóstico gratis</a>
+      </nav>
     </sc-if>
   </header>
 
