@@ -152,13 +152,12 @@
           <sc-for list="{{ orbita }}" as="o" hint-placeholder-count="3">
             <span style="position:absolute;inset:0;transform:rotate({{ o.angulo }})">
               <span style="position:absolute;left:50%;top:0;transform:translate(-50%,-50%) rotate({{ o.contra }})">
-                <a href="{{ o.url }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:9px;white-space:nowrap;background:var(--surf);border:1px solid var(--line);border-left:3px solid {{ o.color }};border-radius:999px;padding:8px 15px 8px 11px;box-shadow:0 8px 22px rgba(0,0,0,0.35);animation:orbita-inv 26s linear infinite;color:var(--txt);text-decoration:none" style-hover="border-color:{{ o.color }};background:var(--surf2)" data-gira="">
+                <a href="{{ o.url }}" style="display:flex;align-items:center;gap:9px;white-space:nowrap;background:var(--surf);border:1px solid var(--line);border-left:3px solid {{ o.color }};border-radius:999px;padding:8px 15px 8px 11px;box-shadow:0 8px 22px rgba(0,0,0,0.35);animation:orbita-inv 26s linear infinite;color:var(--txt);text-decoration:none" style-hover="border-color:{{ o.color }};background:var(--surf2)" data-gira="">
                   <span style="width:9px;height:9px;border-radius:999px;background:{{ o.color }};flex:0 0 auto"></span>
                   <span style="display:flex;flex-direction:column;gap:1px">
                     <span style="font-family:'Sora',sans-serif;font-weight:600;font-size:13.5px;line-height:1.15">{{ o.nombre }}</span>
                     <span style="font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--txt2);line-height:1.15">{{ o.rol }}</span>
                   </span>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{ o.color }}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-left:1px"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
                 </a>
               </span>
             </span>
@@ -655,9 +654,9 @@ class Component extends DCLogic {
         sel: () => this.setState({ area: n })
       })),
       orbita: [
-        { nombre: "CXDIP", rol: "Experiencia", color: "var(--cx)", angulo: "0deg", contra: "0deg", url: "https://www.cxdip.com/" },
-        { nombre: "IntechPro", rol: "Tecnología", color: "var(--tech)", angulo: "120deg", contra: "-120deg", url: "https://www.intechpro.cl/" },
-        { nombre: "JBM Insights", rol: "Datos", color: "var(--bi)", angulo: "240deg", contra: "-240deg", url: "https://jbminsights.netlify.app/" }
+        { nombre: "Experiencia de clientes", rol: "CX", color: "var(--cx)", angulo: "0deg", contra: "0deg", url: "#ecosistema" },
+        { nombre: "Tecnología", rol: "Automatización", color: "var(--tech)", angulo: "120deg", contra: "-120deg", url: "#ecosistema" },
+        { nombre: "BI y Analytics", rol: "Datos", color: "var(--bi)", angulo: "240deg", contra: "-240deg", url: "#ecosistema" }
       ],
       fases: [
         { n: "01", titulo: "Diagnóstico", detalle: "Levantamos procesos, sistemas y datos en paralelo, con las tres unidades en la misma sala." },
