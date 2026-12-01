@@ -293,18 +293,22 @@
   </section>
 
   <section id="soluciones" style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,4vw,32px) 0">
-    <span style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--brand)">Cómo trabajamos</span>
-    <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.14;letter-spacing:-0.025em;margin:12px 0 24px;max-width:720px;text-wrap:pretty">Cómo trabajamos contigo</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px">
-      <sc-for list="{{ fases }}" as="f" hint-placeholder-count="4">
-        <div style="border-top:2px solid var(--line);padding-top:20px">
-          <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:13px;color:var(--brand);letter-spacing:0.08em">{{ f.n }}</div>
-          <h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:19px;letter-spacing:-0.015em;margin:8px 0 8px">{{ f.titulo }}</h3>
-          <p style="margin:0;font-size:14.5px;color:var(--txt2)">{{ f.detalle }}</p>
-        </div>
-      </sc-for>
+    <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1.14;letter-spacing:-0.025em;margin:0 0 20px;text-wrap:pretty">Sin riesgo para ti</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px">
+      <div style="display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px 16px">
+        <span style="flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb, var(--cx) 18%, transparent);color:var(--cx)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+        <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-weight:700;font-size:15.5px">Diagnóstico gratis de 60 min</span><span style="font-size:13px;color:var(--txt2)">En tu negocio o por videollamada</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px 16px">
+        <span style="flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb, var(--tech) 18%, transparent);color:var(--tech)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+        <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-weight:700;font-size:15.5px">Precio fijo antes de partir</span><span style="font-size:13px;color:var(--txt2)">Tú decides si avanzamos</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px 16px">
+        <span style="flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb, var(--bi) 18%, transparent);color:var(--bi)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+        <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-weight:700;font-size:15.5px">Sin detener tu negocio</span><span style="font-size:13px;color:var(--txt2)">Trabajamos junto a tu equipo</span></span>
+      </div>
     </div>
-    <div style="margin-top:32px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,28px);display:flex;flex-wrap:wrap;align-items:center;gap:20px">
+    <div style="margin-top:16px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,28px);display:flex;flex-wrap:wrap;align-items:center;gap:20px">
       <div aria-hidden="true" style="flex:none;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--brand),var(--cx));color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:26px">JB</div>
       <div style="flex:1;min-width:240px">
         <span style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--brand)">Quién está detrás</span>
