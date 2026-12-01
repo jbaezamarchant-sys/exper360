@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BI y Analytics para equipos de venta | Exper360 · Sur de Chile</title>
+<meta name="description" content="Tableros de ventas, metas y margen para pymes y equipos comerciales del sur de Chile. Mira una demo interactiva: metas por vendedor, canales y sucursales en una sola pantalla.">
+<link rel="canonical" href="https://exper360.cl/bi">
+<link rel="icon" href="assets/logo-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Exper360">
+<meta property="og:url" content="https://exper360.cl/bi">
+<meta property="og:title" content="Tus números claros, en una sola pantalla | Exper360">
+<meta property="og:description" content="Demo interactiva de tableros de ventas y metas para pymes del sur de Chile.">
+<meta property="og:image" content="https://exper360.cl/assets/logo-full.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg:#080d18; --surf:#0f1626; --surf2:#151d31; --line:rgba(255,255,255,0.09);
+    --txt:#f1f5f9; --txt2:#93a3bb; --brand:#2563eb;
+    --cx:#38bdf8; --tech:#00d4aa; --bi:#f5a623;
+    /* gráficos: paleta validada para superficie oscura */
+    --serie-1:#338ced; --serie-2:#e76624; --ref:#93a3bb; --grid:rgba(255,255,255,0.07);
+    --ok:#0aac23; --warn:#fbb315; --serio:#f18a59; --critico:#dc3c3d;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--txt); font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 clamp(16px,4vw,32px); }
+  h1,h2,h3 { font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+
+  /* cabecera */
+  .top { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .top .wrap { height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .marca { display:flex; align-items:center; gap:10px; font-family:'Sora',sans-serif; font-weight:700; font-size:18px; }
+  .marca img { width:34px; height:34px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border-radius:10px; font-weight:600; font-size:15px; cursor:pointer; border:0; }
+  .btn-pri { background:var(--brand); color:#fff; } .btn-pri:hover { background:#1d4ed8; }
+  .btn-sec { background:var(--surf); color:var(--txt); border:1px solid var(--line); } .btn-sec:hover { border-color:var(--bi); }
+  @media (max-width:560px){ .top .btn-sec { display:none; } }
+
+  /* hero */
+  .hero { position:relative; padding:clamp(40px,6vw,72px) 0 clamp(24px,3vw,32px); overflow:hidden; }
+  .hero::before { content:""; position:absolute; inset:-20% -10% auto auto; width:60%; height:120%; background:radial-gradient(closest-side, rgba(245,166,35,0.16), transparent); pointer-events:none; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--bi); background:rgba(245,166,35,0.12); border:1px solid rgba(245,166,35,0.3); padding:6px 12px; border-radius:999px; }
+  .hero h1 { font-size:clamp(32px,5vw,56px); line-height:1.06; margin:16px 0 14px; max-width:820px; font-weight:800; }
+  .hero h1 span { color:var(--bi); }
+  .hero p { font-size:clamp(16px,1.6vw,18.5px); color:var(--txt2); max-width:680px; margin:0 0 24px; }
+  .hero .acciones { display:flex; flex-wrap:wrap; gap:12px; }
+
+  /* tablero */
+  .tablero { background:linear-gradient(180deg, var(--surf2), var(--surf)); border:1px solid var(--line); border-radius:22px; padding:clamp(16px,2.4vw,26px); box-shadow:0 30px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.02) inset; }
+  .tab-cab { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  .tab-cab h2 { margin:0; font-size:clamp(18px,2vw,22px); }
+  .demo { font-size:12px; font-weight:600; color:var(--txt2); border:1px dashed rgba(255,255,255,0.25); padding:4px 10px; border-radius:999px; }
+  .filtros { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-bottom:18px; }
+  .seg { display:inline-flex; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:3px; overflow-x:auto; max-width:100%; }
+  .seg button { background:none; border:0; color:var(--txt2); font:inherit; font-size:14px; font-weight:600; padding:8px 12px; border-radius:7px; cursor:pointer; white-space:nowrap; min-height:36px; }
+  .seg button[aria-pressed="true"] { background:var(--surf2); color:var(--txt); box-shadow:0 0 0 1px var(--line); }
+  .seg button:focus-visible { outline:2px solid var(--serie-1); outline-offset:1px; }
+  .filtro-lbl { font-size:12.5px; color:var(--txt2); font-weight:600; margin-right:2px; }
+
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:12px; margin-bottom:14px; }
+  @media (max-width:560px){ .kpis { grid-template-columns:1fr 1fr; gap:8px; } .kpi { padding:12px; } .kpi .val { font-size:22px; } .kpi .delta { font-size:11.5px; } }
+  .kpi { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .kpi .lbl { font-size:12.5px; color:var(--txt2); font-weight:600; }
+  .kpi .val { font-family:'Sora',sans-serif; font-weight:700; font-size:clamp(24px,2.6vw,30px); letter-spacing:-0.02em; margin:4px 0 2px; font-variant-numeric:tabular-nums; }
+  .kpi .delta { font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:4px; }
+  .delta.up { color:var(--ok); } .delta.down { color:var(--critico); }
+
+  .graficos { display:grid; grid-template-columns:1.35fr 1fr; gap:14px; margin-bottom:14px; }
+  @media (max-width:900px){ .graficos { grid-template-columns:1fr; } }
+  .panel { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:16px; position:relative; min-width:0; }
+  .panel h3 { font-size:15px; margin:0 0 2px; font-weight:600; }
+  .panel .sub { font-size:12.5px; color:var(--txt2); margin:0 0 10px; }
+  .leyenda { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--txt2); margin-bottom:6px; }
+  .leyenda i { display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+  .leyenda i.ref { background:none; border-top:2px dashed var(--ref); height:0; }
+  svg { display:block; width:100%; height:auto; overflow:visible; }
+  svg text { font-family:"IBM Plex Sans",system-ui,sans-serif; }
+  .tip { position:absolute; pointer-events:none; background:#0b1222; border:1px solid rgba(255,255,255,0.16); border-radius:10px; padding:8px 10px; font-size:12.5px; line-height:1.45; box-shadow:0 10px 30px rgba(0,0,0,0.5); opacity:0; transition:opacity .12s; z-index:5; white-space:nowrap; }
+  .tip b { font-family:'Sora',sans-serif; }
+
+  /* tabla */
+  .tabla-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; min-width:560px; }
+  th, td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--txt2); font-weight:600; background:var(--bg); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr:last-child td { border-bottom:0; }
+  .estado { display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:13px; }
+  .estado svg { width:14px; height:14px; display:inline; }
+  .barrita { display:inline-block; width:70px; height:6px; border-radius:3px; background:rgba(255,255,255,0.08); vertical-align:middle; margin-left:8px; position:relative; overflow:hidden; }
+  .barrita span { position:absolute; inset:0 auto 0 0; border-radius:3px; }
+  .lectura { margin:14px 0 0; padding:12px 14px; border-radius:12px; background:rgba(51,140,237,0.08); border:1px solid rgba(51,140,237,0.25); font-size:14.5px; }
+  .lectura b { color:#fff; }
+
+  /* secciones */
+  section.bloque { padding:clamp(40px,5vw,64px) 0 0; }
+  .bloque h2 { font-size:clamp(26px,3.2vw,38px); line-height:1.12; margin:0 0 12px; }
+  .bloque > .wrap > p.intro { color:var(--txt2); max-width:640px; margin:0 0 24px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px; }
+  .card { background:var(--surf); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .card h3 { font-size:17px; margin:0 0 6px; }
+  .card p { margin:0; color:var(--txt2); font-size:14.5px; }
+  .card .ico { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(245,166,35,0.14); color:var(--bi); margin-bottom:12px; }
+  .cierre { margin:clamp(40px,5vw,64px) auto 0; text-align:center; background:radial-gradient(120% 140% at 50% 0%, rgba(245,166,35,0.16), transparent 60%), var(--surf); border:1px solid var(--line); border-radius:22px; padding:clamp(28px,4vw,48px) 20px; }
+  .cierre h2 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); }
+  .cierre p { color:var(--txt2); margin:0 auto 22px; max-width:560px; }
+  .cierre .acciones { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  footer { text-align:center; color:var(--txt2); font-size:13px; padding:40px 16px; margin-top:clamp(40px,5vw,64px); border-top:1px solid var(--line); }
+  footer a { color:var(--txt2); text-decoration:underline; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="index.html"><img src="assets/logo-icon.png" alt="">EXPER360</a>
+  <div style="display:flex;gap:10px">
+    <a class="btn btn-sec" href="index.html">&larr; Inicio</a>
+    <a class="btn btn-pri" href="index.html#diagnostico">Diagnóstico gratis</a>
+  </div>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <span class="eyebrow">BI y Analytics · Exper360</span>
+    <h1>Tus números claros, <span>en una sola pantalla.</span></h1>
+    <p>Metas, ventas y margen de tu equipo, actualizados solos. Sin cruzar planillas cada semana y con alertas cuando un vendedor o una sucursal se empieza a quedar atrás. Pruébalo: este tablero es interactivo.</p>
+    <div class="acciones">
+      <a class="btn btn-pri" href="#tablero">Ver la demo</a>
+      <a class="btn btn-sec" href="index.html#diagnostico">Quiero esto para mi negocio</a>
+    </div>
+  </div></section>
+
+  <div class="wrap" id="tablero">
+    <div class="tablero" aria-labelledby="tab-t">
+      <div class="tab-cab">
+        <h2 id="tab-t">Metas del equipo comercial</h2>
+        <span class="demo">Demo con datos de ejemplo</span>
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtros del tablero">
+        <span class="filtro-lbl">Mes</span>
+        <div class="seg" id="f-mes"></div>
+        <span class="filtro-lbl">Canal</span>
+        <div class="seg" id="f-canal"></div>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="graficos">
+        <div class="panel">
+          <h3>Cumplimiento del equipo por mes</h3>
+          <p class="sub">% de la meta mensual · línea punteada = meta 100%</p>
+          <div class="leyenda"><span><i style="background:var(--serie-1)"></i>Cumplimiento</span><span><i class="ref"></i>Meta</span></div>
+          <div id="g-linea"></div>
+          <div class="tip" id="tip-linea"></div>
+        </div>
+        <div class="panel">
+          <h3>Cumplimiento por vendedor</h3>
+          <p class="sub" id="sub-barras">Mes seleccionado · ordenado de mayor a menor</p>
+          <div id="g-barras"></div>
+          <div class="tip" id="tip-barras"></div>
+        </div>
+      </div>
+
+      <div class="tabla-wrap">
+        <table>
+          <caption class="sr">Detalle por vendedor del mes seleccionado</caption>
+          <thead><tr><th>Vendedor</th><th class="num">Meta</th><th class="num">Ventas</th><th class="num">Cumplimiento</th><th>Estado</th></tr></thead>
+          <tbody id="tabla"></tbody>
+        </table>
+      </div>
+      <p class="lectura" id="lectura" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <section class="bloque"><div class="wrap">
+    <h2>Lo que armamos para tu negocio</h2>
+    <p class="intro">Partimos de lo que ya usas: Excel, tu sistema de ventas o tu ERP. Terminamos en un tablero que tu equipo mira todos los días.</p>
+    <div class="cards">
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></div><h3>Metas comerciales</h3><p>Avance diario por vendedor, sucursal y producto, con proyección del cierre de mes.</p></div>
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div><h3>Fuerza de venta</h3><p>Quién necesita apoyo antes del cierre: actividad, cartera y efectividad de cada vendedor.</p></div>
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11"></path><path d="M9 21v-6h6v6"></path></svg></div><h3>Sucursales y canales</h3><p>Presencial, teléfono y digital comparados en una vista, con alertas cuando uno se queda atrás.</p></div>
+      <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div><h3>Ventas, margen y caja</h3><p>La vista del dueño: cuánto vendiste, cuánto ganaste y cómo viene la caja, sin esperar el cierre.</p></div>
+    </div>
+  </div></section>
+
+  <div class="wrap">
+    <div class="cierre">
+      <h2>¿Quieres ver tus propios números así?</h2>
+      <p>En un diagnóstico gratis de 20 minutos revisamos qué datos tienes y qué tablero te serviría primero. Presencial en el sur o por videollamada.</p>
+      <div class="acciones">
+        <a class="btn btn-pri" href="index.html#diagnostico">Agendar diagnóstico gratis</a>
+        <a class="btn btn-sec" id="wa" target="_blank" rel="noopener" href="https://wa.me/56958170753?text=Hola%20Exper360%2C%20vi%20la%20demo%20de%20tableros%20y%20me%20interesa%20para%20mi%20negocio.">Conversemos por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>&copy; 2026 Exper360 SpA · RUT 78.525.013-3 · Osorno, Región de Los Lagos · <a href="privacidad.html">Política de privacidad</a></footer>
+
+<script>
+(function(){
+  // ---------- datos de ejemplo (deterministas) ----------
+  var MESES = ["Ene","Feb","Mar","Abr","May","Jun"];
+  var CANALES = [{k:"todos",n:"Todos"},{k:"pres",n:"Presencial"},{k:"tel",n:"Teléfono"},{k:"dig",n:"Digital"}];
+  var VEND = [
+    {n:"Camila Rojas",   meta:12, base:1.18, mix:{pres:.55,tel:.20,dig:.25}},
+    {n:"Andrés Pino",    meta:8,  base:1.12, mix:{pres:.40,tel:.35,dig:.25}},
+    {n:"Martín Silva",   meta:10, base:1.06, mix:{pres:.60,tel:.25,dig:.15}},
+    {n:"Tomás Vidal",    meta:7,  base:1.02, mix:{pres:.30,tel:.30,dig:.40}},
+    {n:"Valentina Muñoz",meta:10, base:0.99, mix:{pres:.50,tel:.20,dig:.30}},
+    {n:"Diego Fuentes",  meta:9,  base:0.95, mix:{pres:.45,tel:.40,dig:.15}},
+    {n:"Javiera Torres", meta:9,  base:0.88, mix:{pres:.35,tel:.25,dig:.40}},
+    {n:"Francisca León", meta:8,  base:0.80, mix:{pres:.65,tel:.25,dig:.10}}
+  ];
+  var MESF = [0.86, 0.91, 0.95, 0.99, 1.03, 1.08];         // tendencia del equipo
+  var CANF = {pres:1.00, tel:0.93, dig:1.12};               // eficiencia por canal
+  function ruido(i,m,c){ var x=Math.sin((i+1)*12.9898+(m+1)*78.233+(c+1)*37.719)*43758.5453; return 0.94 + (x-Math.floor(x))*0.12; }
+  function fila(i,m,canal){
+    var v=VEND[i], meta, venta;
+    if(canal==="todos"){ meta=v.meta; venta=0; ["pres","tel","dig"].forEach(function(c,ci){ venta+=v.meta*v.mix[c]*v.base*MESF[m]*CANF[c]*ruido(i,m,ci); }); }
+    else { var ci=["pres","tel","dig"].indexOf(canal); meta=v.meta*v.mix[canal]; venta=meta*v.base*MESF[m]*CANF[canal]*ruido(i,m,ci); }
+    return {n:v.n, meta:meta*1e6, venta:venta*1e6, pct:venta/meta*100};
+  }
+  function datos(m,canal){ return VEND.map(function(_,i){ return fila(i,m,canal); }); }
+  function equipo(m,canal){ var d=datos(m,canal), mt=0, vt=0; d.forEach(function(r){ mt+=r.meta; vt+=r.venta; }); return {meta:mt, venta:vt, pct:vt/mt*100, sobre:d.filter(function(r){return r.pct>=100;}).length, n:d.length}; }
+
+  // ---------- formato ----------
+  function clp(x){ return x>=1e6 ? "$"+(x/1e6).toFixed(1).replace(".",",")+"M" : "$"+Math.round(x/1e3)+"k"; }
+  function pct(x,d){ if(d==null||d===0){ var v=(x<100&&x>=99.5)?Math.floor(x):Math.round(x); return v+"%"; } return x.toFixed(d).replace(".",",")+"%"; }
+  var ESTADOS = [
+    {min:110, t:"Sobresaliente", c:"var(--ok)",      ico:'<path d="M20 6 9 17l-5-5"/>'},
+    {min:100, t:"Sobre meta",    c:"var(--ok)",      ico:'<path d="M20 6 9 17l-5-5"/>'},
+    {min:95,  t:"Cerca de meta", c:"var(--warn)",    ico:'<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>'},
+    {min:85,  t:"Bajo meta",     c:"var(--serio)",   ico:'<path d="M12 5v10M8 11l4 4 4-4"/>'},
+    {min:-1,  t:"Crítico",       c:"var(--critico)", ico:'<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/>'}
+  ];
+  function estado(p){ p=Math.round(p*10)/10; for(var i=0;i<ESTADOS.length;i++) if(p>=ESTADOS[i].min) return ESTADOS[i]; }
+  function icono(e){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+e.ico+'</svg>'; }
+
+  var st = {m:5, canal:"todos"};
+
+  // ---------- filtros ----------
+  function seg(el, items, cur, on){
+    el.innerHTML = items.map(function(it){ return '<button type="button" data-k="'+it.k+'" aria-pressed="'+(String(it.k)===String(cur))+'">'+it.n+'</button>'; }).join("");
+    el.onclick = function(e){ var b=e.target.closest("button"); if(!b) return; on(b.dataset.k); };
+  }
+  function filtros(){
+    seg(document.getElementById("f-mes"), MESES.map(function(n,i){return {k:i,n:n};}), st.m, function(k){ st.m=+k; render(); });
+    seg(document.getElementById("f-canal"), CANALES, st.canal, function(k){ st.canal=k; render(); });
+  }
+
+  // ---------- KPIs ----------
+  function kpis(){
+    var a=equipo(st.m,st.canal), p=st.m>0?equipo(st.m-1,st.canal):null;
+    var tk=a.venta/ (a.n*21), tkp=p? p.venta/(p.n*21):null;
+    function d(cur,prev,suf,pts){ if(prev==null) return '<span class="delta" style="color:var(--txt2)">Primer mes del período</span>';
+      var diff = pts ? cur-prev : (cur/prev-1)*100; var up=diff>=0;
+      return '<span class="delta '+(up?'up':'down')+'">'+(up?'▲':'▼')+' '+(up?'+':'')+diff.toFixed(1).replace(".",",")+(pts?' pts':'%')+' vs. mes anterior</span>'; }
+    var html = [
+      ["Ventas del mes", clp(a.venta), d(a.venta, p&&p.venta)],
+      ["Cumplimiento de meta", pct(a.pct), d(a.pct, p&&p.pct, "", true)],
+      ["Venta diaria promedio", clp(tk), d(tk, tkp)],
+      ["Vendedores sobre meta", a.sobre+" de "+a.n, (p==null?'<span class="delta" style="color:var(--txt2)">Primer mes del período</span>':(a.sobre===p.sobre?'<span class="delta" style="color:var(--txt2)">● Igual que el mes anterior</span>':'<span class="delta '+(a.sobre>p.sobre?'up':'down')+'">'+(a.sobre>p.sobre?'▲ +':'▼ ')+(a.sobre-p.sobre)+' vs. mes anterior</span>'))]
+    ].map(function(k){ return '<div class="kpi"><div class="lbl">'+k[0]+'</div><div class="val">'+k[1]+'</div>'+k[2]+'</div>'; }).join("");
+    document.getElementById("kpis").innerHTML = html;
+  }
+
+  // ---------- gráfico de línea ----------
+  var NS="http://www.w3.org/2000/svg";
+  function linea(){
+    var box0=document.getElementById("g-linea"); var W=Math.max(300, box0.clientWidth||560),H=Math.round(Math.min(260,Math.max(200,W*0.42))),ml=40,mr=14,mt=16,mb=28, iw=W-ml-mr, ih=H-mt-mb;
+    var serie=MESES.map(function(_,m){ return equipo(m,st.canal).pct; });
+    var lo=Math.min(80, Math.floor(Math.min.apply(null,serie)/10)*10), hi=Math.max(120, Math.ceil(Math.max.apply(null,serie)/10)*10);
+    var x=function(i){ return ml+i*(iw/(MESES.length-1)); }, y=function(v){ return mt+ih-(v-lo)/(hi-lo)*ih; };
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumplimiento del equipo por mes, de enero a junio">';
+    for(var g=lo; g<=hi; g+=10){ s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="var(--grid)"/><text x="'+(ml-8)+'" y="'+(y(g)+4)+'" text-anchor="end" font-size="11" fill="var(--txt2)">'+g+'%</text>'; }
+    MESES.forEach(function(n,i){ s+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11.5" fill="'+(i===st.m?'var(--txt)':'var(--txt2)')+'" font-weight="'+(i===st.m?700:400)+'">'+n+'</text>'; });
+    s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y(100)+'" y2="'+y(100)+'" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="5 5"/>';
+    var dpath=serie.map(function(v,i){ return (i?"L":"M")+x(i)+" "+y(v); }).join(" ");
+    var area=dpath+" L"+x(MESES.length-1)+" "+(mt+ih)+" L"+x(0)+" "+(mt+ih)+" Z";
+    s+='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#338ced" stop-opacity="0.28"/><stop offset="1" stop-color="#338ced" stop-opacity="0"/></linearGradient></defs>';
+    s+='<path d="'+area+'" fill="url(#ga)"/>';
+    s+='<path d="'+dpath+'" fill="none" stroke="var(--serie-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    serie.forEach(function(v,i){ var sel=i===st.m; s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(sel?6:4.5)+'" fill="'+(sel?'var(--serie-1)':'var(--bg)')+'" stroke="var(--serie-1)" stroke-width="2.5"/>'; });
+    var last=serie[st.m]; s+='<text x="'+x(st.m)+'" y="'+(y(last)-12)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--txt)">'+pct(last)+'</text>';
+    s+='<line id="cross" x1="0" x2="0" y1="'+mt+'" y2="'+(mt+ih)+'" stroke="rgba(255,255,255,0.25)" stroke-width="1" opacity="0"/>';
+    s+='<rect x="'+ml+'" y="'+mt+'" width="'+iw+'" height="'+ih+'" fill="transparent" id="hit-l" style="cursor:pointer"/>';
+    s+='</svg>';
+    var box=document.getElementById("g-linea"); box.innerHTML=s;
+    var svg=box.querySelector("svg"), hit=svg.querySelector("#hit-l"), cross=svg.querySelector("#cross"), tip=document.getElementById("tip-linea");
+    function idx(ev){ var r=svg.getBoundingClientRect(); var px=(ev.clientX-r.left)/r.width*W; return Math.max(0,Math.min(MESES.length-1,Math.round((px-ml)/(iw/(MESES.length-1))))); }
+    hit.addEventListener("mousemove",function(ev){ var i=idx(ev); cross.setAttribute("x1",x(i)); cross.setAttribute("x2",x(i)); cross.setAttribute("opacity",1);
+      var e=equipo(i,st.canal); tip.innerHTML='<b>'+MESES[i]+'</b><br>Cumplimiento: <b>'+pct(e.pct,1)+'</b><br>Ventas: '+clp(e.venta)+' de '+clp(e.meta);
+      var r=svg.getBoundingClientRect(), pr=svg.parentNode.getBoundingClientRect(); var left=(x(i)/W)*r.width + (r.left-pr.left); tip.style.left=Math.min(pr.width-170, Math.max(8,left+12))+"px"; tip.style.top=((y(e.pct)/H)*r.height + (r.top-pr.top) - 10)+"px"; tip.style.opacity=1; });
+    hit.addEventListener("mouseleave",function(){ cross.setAttribute("opacity",0); tip.style.opacity=0; });
+    hit.addEventListener("click",function(ev){ st.m=idx(ev); render(); });
+  }
+
+  // ---------- barras horizontales ----------
+  function barras(){
+    var d=datos(st.m,st.canal).sort(function(a,b){return b.pct-a.pct;});
+    var box0=document.getElementById("g-barras"); var W=Math.max(300, box0.clientWidth||420), rowH=26, gap=6, ml=104, mr=46, mt=6, H=mt+d.length*(rowH+gap)+18, iw=W-ml-mr;
+    var max=Math.max(130, Math.ceil(Math.max.apply(null,d.map(function(r){return r.pct;}))/10)*10);
+    var x=function(v){ return ml+v/max*iw; };
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumplimiento por vendedor en '+MESES[st.m]+'">';
+    s+='<line x1="'+x(100)+'" x2="'+x(100)+'" y1="'+(mt-4)+'" y2="'+(H-16)+'" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    s+='<text x="'+x(100)+'" y="'+(H-2)+'" text-anchor="middle" font-size="11" fill="var(--txt2)">Meta 100%</text>';
+
+    d.forEach(function(r,i){ var yy=mt+i*(rowH+gap), w=Math.max(4,x(r.pct)-ml), e=estado(r.pct);
+      s+='<g class="bar" data-i="'+i+'" style="cursor:default">';
+      s+='<rect x="0" y="'+(yy-gap/2)+'" width="'+W+'" height="'+(rowH+gap)+'" fill="transparent"/>';
+      s+='<text x="'+(ml-10)+'" y="'+(yy+rowH/2+4)+'" text-anchor="end" font-size="12" fill="var(--txt)">'+r.n.split(" ")[0]+" "+r.n.split(" ")[1][0]+'.</text>';
+      s+='<path d="M'+ml+' '+yy+' h'+(w-4)+' a4 4 0 0 1 4 4 v'+(rowH-8)+' a4 4 0 0 1 -4 4 h-'+(w-4)+' z" fill="var(--serie-1)" opacity="'+(r.pct>=100?1:0.55)+'"/>';
+      s+='<text x="'+(ml+w+6)+'" y="'+(yy+rowH/2+4)+'" font-size="12" font-weight="700" fill="var(--txt)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">'+pct(r.pct)+'</text>';
+      s+='</g>'; });
+    s+='</svg>';
+    var box=document.getElementById("g-barras"); box.innerHTML=s;
+    document.getElementById("sub-barras").textContent = MESES[st.m]+" · "+(CANALES.filter(function(c){return c.k===st.canal;})[0].n)+" · barras tenues = bajo la meta";
+    var tip=document.getElementById("tip-barras"), svg=box.querySelector("svg");
+    svg.querySelectorAll(".bar").forEach(function(g){
+      g.addEventListener("mousemove",function(ev){ var r=d[+g.dataset.i], e=estado(r.pct);
+        tip.innerHTML='<b>'+r.n+'</b><br>Meta: '+clp(r.meta)+' · Ventas: '+clp(r.venta)+'<br><span style="color:'+e.c+';font-weight:600">'+e.t+'</span> · '+pct(r.pct,1);
+        var pr=svg.parentNode.getBoundingClientRect(); tip.style.left=Math.min(pr.width-200, ev.clientX-pr.left+12)+"px"; tip.style.top=(ev.clientY-pr.top-60)+"px"; tip.style.opacity=1; });
+      g.addEventListener("mouseleave",function(){ tip.style.opacity=0; });
+    });
+  }
+
+  // ---------- tabla + lectura ----------
+  function tabla(){
+    var d=datos(st.m,st.canal).sort(function(a,b){return b.pct-a.pct;});
+    document.getElementById("tabla").innerHTML = d.map(function(r){ var e=estado(r.pct);
+      return '<tr><td>'+r.n+'</td><td class="num">'+clp(r.meta)+'</td><td class="num">'+clp(r.venta)+'</td><td class="num">'+pct(r.pct,1)+'<span class="barrita"><span style="width:'+Math.min(100,r.pct/1.3)+'%;background:var(--serie-1)"></span></span></td><td><span class="estado" style="color:'+e.c+'">'+icono(e)+'<span style="color:var(--txt)">'+e.t+'</span></span></td></tr>'; }).join("");
+    var a=equipo(st.m,st.canal), bajo=d.filter(function(r){return r.pct<95;});
+    var txt = '<b>Lectura de '+MESES[st.m]+':</b> el equipo va al <b>'+pct(a.pct)+'</b> de la meta. ';
+    txt += bajo.length ? ('Necesitan apoyo antes del cierre: <b>'+bajo.map(function(r){return r.n;}).join(", ")+'</b>.') : 'Todo el equipo está sobre el 95% de su meta.';
+    if(st.canal==="todos"){ var mejor=["pres","tel","dig"].map(function(c){ return {c:c, p:equipo(st.m,c).pct}; }).sort(function(a,b){return b.p-a.p;});
+      var nom={pres:"Presencial",tel:"Teléfono",dig:"Digital"}; txt += ' El canal que más rinde es <b>'+nom[mejor[0].c]+'</b> ('+pct(mejor[0].p)+') y el más bajo, <b>'+nom[mejor[2].c]+'</b> ('+pct(mejor[2].p)+').'; }
+    document.getElementById("lectura").innerHTML = txt;
+  }
+
+  function render(){ filtros(); kpis(); linea(); barras(); tabla(); }
+  render();
+  var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt=setTimeout(function(){ linea(); barras(); }, 150); });
+})();
+</script>
+</body>
+</html>
