@@ -203,7 +203,7 @@
 
   <sc-if value="{{ mostrarLey }}" hint-placeholder-val="{{ true }}">
   <section id="ley" style="margin-top:clamp(36px,5vw,60px);background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(36px,5vw,60px) 0">
-    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(24px,4vw,56px);align-items:center">
 
       <div style="max-width:760px">
         <span style="display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb, var(--bi) 13%, transparent);border:1px solid color-mix(in srgb, var(--bi) 42%, transparent);color:var(--bi);font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:999px">
@@ -211,34 +211,11 @@
           Vigente desde el 1 de diciembre de 2026
         </span>
         <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.14;letter-spacing:-0.025em;margin:20px 0 16px;text-wrap:pretty">Ley N° 21.719: ya está vigente, también para las pymes</h2>
-        <p style="margin:0 0 12px;font-size:16.5px;color:var(--txt2)">Desde el 1 de diciembre de 2026 rige la nueva ley de datos personales y la Agencia de Protección de Datos puede fiscalizar y multar. Si tu negocio guarda datos de clientes, como RUT, teléfonos, correos o listas de WhatsApp, la ley te aplica.</p>
-        <p style="margin:0 0 40px;font-size:16.5px;color:var(--txt2)">La buena noticia: para la mayoría de las pymes, cumplir lo básico es simple y se resuelve en pocas semanas. Estas son las multas máximas que contempla la ley:</p>
+        <p style="margin:0 0 12px;font-size:16.5px;color:var(--txt2)">Desde el 1 de diciembre de 2026 rige la nueva ley de datos personales. Si tu negocio guarda datos de clientes, como RUT, teléfonos, correos o listas de WhatsApp, te aplica.</p>
+        <p style="margin:0 0 40px;font-size:16.5px;color:var(--txt2)">La buena noticia: cumplir lo básico es simple y se resuelve en pocas semanas. Las multas van de 5.000 a 20.000 UTM según la gravedad.</p>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:20px">
-        <sc-for list="{{ multas }}" as="m" hint-placeholder-count="3">
-          <div style="background:var(--bg);border:1px solid var(--line);border-top:3px solid {{ m.color }};border-radius:16px;padding:24px">
-            <div style="font-size:11.5px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ m.color }}">{{ m.nivel }}</div>
-            <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(26px,3vw,34px);letter-spacing:-0.025em;margin:8px 0 2px">{{ m.utm }}</div>
-            <div style="font-size:13.5px;color:var(--txt2);margin-bottom:12px">{{ m.pesos }}</div>
-            <p style="margin:0;font-size:14px;color:var(--txt2)">{{ m.ejemplo }}</p>
-          </div>
-        </sc-for>
-      </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-bottom:clamp(40px,6vw,64px)">
-        <sc-for list="{{ agravantes }}" as="g" hint-placeholder-count="4">
-          <div style="display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px">
-            <span style="flex:0 0 auto;margin-top:2px;color:var(--bi)">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"></path><path d="M12 17h.01"></path><circle cx="12" cy="12" r="10"></circle></svg>
-            </span>
-            <span>
-              <span style="display:block;font-family:'Sora',sans-serif;font-weight:600;font-size:15px;margin-bottom:3px">{{ g.titulo }}</span>
-              <span style="display:block;font-size:13.5px;color:var(--txt2)">{{ g.detalle }}</span>
-            </span>
-          </div>
-        </sc-for>
-      </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,4vw,56px);align-items:start">
         <div>
@@ -253,20 +230,8 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </a>
         </div>
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <sc-for list="{{ capasLey }}" as="c" hint-placeholder-count="3">
-            <div style="background:var(--bg);border:1px solid var(--line);border-left:3px solid {{ c.color }};border-radius:16px;padding:22px 24px">
-              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">
-                <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:{{ c.color }}">{{ c.unidad }}</span>
-                <span style="font-size:12.5px;color:var(--txt2)">{{ c.capa }}</span>
-              </div>
-              <p style="margin:0;font-size:14.5px;color:var(--txt2)">{{ c.detalle }}</p>
-            </div>
-          </sc-for>
-        </div>
       </div>
 
-      <p style="margin:26px 0 0;font-size:12.5px;color:var(--txt2);max-width:760px">Valores en pesos referenciales según el valor de la UTM a 2026. El monto final depende de la UTM vigente al momento de la sanción, del tamaño de la empresa y de las circunstancias del caso.</p>
     </div>
   </section>
   </sc-if>
