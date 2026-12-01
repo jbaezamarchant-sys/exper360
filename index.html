@@ -124,12 +124,6 @@
         </span>
         <h1 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4.2vw,46px);line-height:1.12;letter-spacing:-0.03em;margin:22px 0 20px;text-wrap:pretty">Tu consultor de negocios en el sur de Chile: <span style="color:var(--brand)">más ventas, menos planillas y tu empresa en regla.</span></h1>
         <p style="font-size:clamp(16px,1.6vw,18.5px);color:var(--txt2);margin:0 0 22px;max-width:580px">Ayudamos a pymes del sur a vender más, tener sus números claros y automatizar lo que hoy hacen a mano. Con 22 años de experiencia en ventas y atención a clientes, cerca tuyo y en un lenguaje simple.</p>
-        <div aria-label="Más clientes más mejor tecnología igual a resultados medibles" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 30px;font-size:16px;font-weight:700">
-          <span style="display:inline-flex;align-items:center;gap:7px;color:var(--cx)">Más clientes</span>
-          <span aria-hidden="true" style="font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:var(--txt);line-height:1">+</span>
-          <span style="display:inline-flex;align-items:center;gap:7px;color:var(--tech)">Mejor tecnología</span>
-          <span style="display:inline-flex;align-items:center;gap:12px;white-space:nowrap"><span aria-hidden="true" style="font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:var(--txt);line-height:1">=</span><span style="display:inline-flex;align-items:center;gap:7px;color:var(--bi)">Resultados medibles</span></span>
-        </div>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
           <a href="#diagnostico" style="display:inline-flex;align-items:center;gap:9px;background:var(--brand);color:#fff;font-weight:600;font-size:15px;padding:15px 26px;border-radius:12px" style-hover="background:#1d4ed8">
             Diagnóstico gratis
@@ -142,34 +136,34 @@
         </div>
       </div>
 
-      <div style="position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;max-width:440px;width:100%;justify-self:center;margin:0 auto">
-
-        <span style="position:absolute;width:64%;height:64%;border-radius:999px;background:radial-gradient(circle, rgba(37,99,235,0.28) 0%, rgba(37,99,235,0) 70%);animation:latido 4.5s ease-in-out infinite" data-gira=""></span>
-
-        <span style="position:absolute;inset:14%;border:1px dashed color-mix(in srgb, var(--txt2) 38%, transparent);border-radius:999px"></span>
-        <span style="position:absolute;inset:30%;border:1px solid color-mix(in srgb, var(--txt2) 20%, transparent);border-radius:999px"></span>
-
-        <span style="position:absolute;inset:14%;animation:orbita 26s linear infinite" data-gira="">
-          <sc-for list="{{ orbita }}" as="o" hint-placeholder-count="3">
-            <span style="position:absolute;inset:0;transform:rotate({{ o.angulo }})">
-              <span style="position:absolute;left:50%;top:0;transform:translate(-50%,-50%) rotate({{ o.contra }})">
-                <a href="{{ o.url }}" style="display:flex;align-items:center;gap:9px;white-space:nowrap;background:var(--surf);border:1px solid var(--line);border-left:3px solid {{ o.color }};border-radius:999px;padding:8px 15px 8px 11px;box-shadow:0 8px 22px rgba(0,0,0,0.35);animation:orbita-inv 26s linear infinite;color:var(--txt);text-decoration:none" style-hover="border-color:{{ o.color }};background:var(--surf2)" data-gira="">
-                  <span style="width:9px;height:9px;border-radius:999px;background:{{ o.color }};flex:0 0 auto"></span>
-                  <span style="display:flex;flex-direction:column;gap:1px">
-                    <span style="font-family:'Sora',sans-serif;font-weight:600;font-size:13.5px;line-height:1.15">{{ o.nombre }}</span>
-                    <span style="font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--txt2);line-height:1.15">{{ o.rol }}</span>
-                  </span>
-                </a>
-              </span>
-            </span>
-          </sc-for>
-        </span>
-
-        <span style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surf);border:1px solid var(--line);border-radius:999px;width:41%;aspect-ratio:1;justify-content:center;box-shadow:0 10px 34px rgba(0,0,0,0.4)">
-          <img src="assets/logo-icon.png" alt="" style="width:38%;max-width:62px;object-fit:contain;display:block">
-          <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(15px,3.4vw,19px);letter-spacing:-0.02em">EXPER360</span>
-          <span style="font-size:10.5px;letter-spacing:0.07em;text-transform:uppercase;color:var(--txt2)">Un solo equipo</span>
-        </span>
+      <div role="img" aria-label="La fórmula del crecimiento: más clientes, más mejor tecnología, más medición inteligente, igual a mejores resultados" style="width:100%;max-width:480px;justify-self:center;margin:0 auto;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.5vw,26px);display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;text-align:center;color:var(--txt2);margin-bottom:4px">La fórmula del crecimiento</div>
+        <div style="display:flex;align-items:stretch;gap:10px">
+        <div style="flex:1;min-width:0;background:color-mix(in srgb, var(--cx) 16%, var(--surf));border:1px solid color-mix(in srgb, var(--cx) 35%, transparent);border-radius:14px;padding:16px 12px;text-align:center">
+          <span style="display:inline-flex;color:var(--cx)" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+          <div style="font-family:'Sora',sans-serif;font-weight:600;font-size:15.5px;margin-top:6px">Más clientes</div>
+          <div style="font-size:12px;color:var(--txt2);margin-top:2px">Experiencia de clientes</div>
+        </div>
+          <span aria-hidden="true" style="font-family:'Sora',sans-serif;font-weight:700;font-size:22px;color:var(--txt);text-align:center;line-height:1;align-self:center">+</span>
+        <div style="flex:1;min-width:0;background:color-mix(in srgb, var(--tech) 16%, var(--surf));border:1px solid color-mix(in srgb, var(--tech) 35%, transparent);border-radius:14px;padding:16px 12px;text-align:center">
+          <span style="display:inline-flex;color:var(--tech)" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"></path></svg></span>
+          <div style="font-family:'Sora',sans-serif;font-weight:600;font-size:15.5px;margin-top:6px">Mejor tecnología</div>
+          <div style="font-size:12px;color:var(--txt2);margin-top:2px">Tecnología</div>
+        </div>
+        </div>
+        <div aria-hidden="true" style="font-family:'Sora',sans-serif;font-weight:700;font-size:22px;color:var(--txt);text-align:center;line-height:1">+</div>
+        <div style="display:flex">
+        <div style="flex:1;min-width:0;background:color-mix(in srgb, var(--bi) 16%, var(--surf));border:1px solid color-mix(in srgb, var(--bi) 35%, transparent);border-radius:14px;padding:16px 12px;text-align:center">
+          <span style="display:inline-flex;color:var(--bi)" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg></span>
+          <div style="font-family:'Sora',sans-serif;font-weight:600;font-size:15.5px;margin-top:6px">Medición inteligente</div>
+          <div style="font-size:12px;color:var(--txt2);margin-top:2px">BI y analítica</div>
+        </div>
+        </div>
+        <div aria-hidden="true" style="font-family:'Sora',sans-serif;font-weight:700;font-size:22px;color:var(--txt);text-align:center;line-height:1">=</div>
+        <div style="background:linear-gradient(135deg,color-mix(in srgb, var(--brand) 30%, var(--surf)),color-mix(in srgb, var(--cx) 20%, var(--surf)));border:1px solid color-mix(in srgb, var(--brand) 45%, transparent);border-radius:14px;padding:18px 14px;text-align:center">
+          <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(19px,2.2vw,24px);letter-spacing:0.02em;text-transform:uppercase">Mejores resultados</div>
+          <div style="font-size:13px;color:var(--txt2);margin-top:4px">Crecimiento que se puede medir</div>
+        </div>
       </div>
     </div>
     </div>
