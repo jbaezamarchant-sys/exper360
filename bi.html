@@ -85,6 +85,14 @@
   .tip { position:absolute; pointer-events:none; background:#0b1222; border:1px solid rgba(255,255,255,0.16); border-radius:10px; padding:8px 10px; font-size:12.5px; line-height:1.45; box-shadow:0 10px 30px rgba(0,0,0,0.5); opacity:0; transition:opacity .12s; z-index:5; white-space:nowrap; }
   .tip b { font-family:'Sora',sans-serif; }
 
+  .pestanas { display:flex; gap:6px; margin-bottom:18px; border-bottom:1px solid var(--line); overflow-x:auto; }
+  .pestanas button { background:none; border:0; border-bottom:2px solid transparent; color:var(--txt2); font:inherit; font-weight:600; font-size:15px; padding:10px 14px; cursor:pointer; white-space:nowrap; margin-bottom:-1px; }
+  .pestanas button[aria-selected="true"] { color:var(--txt); border-bottom-color:var(--bi); }
+  .pestanas button:focus-visible { outline:2px solid var(--serie-1); outline-offset:-2px; border-radius:6px; }
+  [role="tabpanel"][hidden] { display:none; }
+  .alerta { display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--bg); }
+  .alerta svg { width:16px; height:16px; }
+
   /* tabla */
   .tabla-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
   table { width:100%; border-collapse:collapse; font-size:14px; min-width:560px; }
@@ -141,9 +149,14 @@
   <div class="wrap" id="tablero">
     <div class="tablero" aria-labelledby="tab-t">
       <div class="tab-cab">
-        <h2 id="tab-t">Metas del equipo comercial</h2>
+        <h2 id="tab-t">Tablero de ejemplo</h2>
         <span class="demo">Demo con datos de ejemplo</span>
       </div>
+      <div class="pestanas" role="tablist" aria-label="Tableros">
+        <button type="button" role="tab" id="tb-1" aria-controls="tp-1" aria-selected="true">Equipo comercial</button>
+        <button type="button" role="tab" id="tb-2" aria-controls="tp-2" aria-selected="false" tabindex="-1">Dueño: ventas, margen y caja</button>
+      </div>
+      <div role="tabpanel" id="tp-1" aria-labelledby="tb-1">
 
       <div class="filtros" role="group" aria-label="Filtros del tablero">
         <span class="filtro-lbl">Mes</span>
@@ -178,6 +191,39 @@
         </table>
       </div>
       <p class="lectura" id="lectura" aria-live="polite"></p>
+      </div>
+
+      <div role="tabpanel" id="tp-2" aria-labelledby="tb-2" hidden>
+        <div class="filtros" role="group" aria-label="Filtros del tablero del dueño">
+          <span class="filtro-lbl">Mes</span>
+          <div class="seg" id="f2-mes"></div>
+          <span id="alerta-caja" class="alerta"></span>
+        </div>
+        <div class="kpis" id="kpis2"></div>
+        <div class="graficos">
+          <div class="panel">
+            <h3>Ventas y ganancia por mes</h3>
+            <p class="sub">Millones de pesos · ganancia = ventas menos costo de la mercadería</p>
+            <div class="leyenda"><span><i style="background:var(--serie-1);height:10px;width:10px"></i>Ventas</span><span><i style="background:var(--serie-2);height:10px;width:10px"></i>Ganancia</span></div>
+            <div id="g-col"></div>
+            <div class="tip" id="tip-col"></div>
+          </div>
+          <div class="panel">
+            <h3>Margen por línea de producto</h3>
+            <p class="sub" id="sub-margen">Mes seleccionado · línea punteada = margen promedio</p>
+            <div id="g-margen"></div>
+            <div class="tip" id="tip-margen"></div>
+          </div>
+        </div>
+        <div class="tabla-wrap">
+          <table>
+            <caption class="sr">Ventas y margen por línea de producto del mes seleccionado</caption>
+            <thead><tr><th>Línea</th><th class="num">Ventas</th><th class="num">Ganancia</th><th class="num">Margen</th><th class="num">Peso en ventas</th></tr></thead>
+            <tbody id="tabla2"></tbody>
+          </table>
+        </div>
+        <p class="lectura" id="lectura2" aria-live="polite"></p>
+      </div>
     </div>
   </div>
 
@@ -349,7 +395,112 @@
 
   function render(){ filtros(); kpis(); linea(); barras(); tabla(); }
   render();
-  var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt=setTimeout(function(){ linea(); barras(); }, 150); });
+  var rt; window.addEventListener("resize", function(){ if(document.getElementById("tp-1").hidden) return; clearTimeout(rt); rt=setTimeout(function(){ linea(); barras(); }, 150); });
+
+  // ================= TABLERO 2: dueño =================
+  var LINEAS = [
+    {n:"Construcción",  base:24, mg:0.18},
+    {n:"Herramientas",  base:15, mg:0.31},
+    {n:"Electricidad",  base:11, mg:0.27},
+    {n:"Pinturas",      base:9,  mg:0.34},
+    {n:"Jardín y riego",base:6,  mg:0.38}
+  ];
+  var ESTAC = [0.92, 0.95, 1.00, 0.97, 0.90, 0.86];   // invierno en el sur: baja la venta
+  var GASTOS = 9.6e6;                                 // gastos fijos mensuales de ejemplo
+  var st2 = {m:5};
+  function lin(i,m){ var l=LINEAS[i], v=l.base*1e6*ESTAC[m]*ruido(i,m,7)*(1+(i===4?(m<2?0.35:-0.10*m/5):0)); var mg=l.mg+(ruido(i,m,3)-1)*0.6; if(i===0&&m>=4) mg-=0.03; return {n:l.n, venta:v, gan:v*mg, mg:mg*100}; }
+  function mes2(m){ var r=LINEAS.map(function(_,i){return lin(i,m);}), v=0,g=0; r.forEach(function(x){v+=x.venta;g+=x.gan;}); return {lineas:r, venta:v, gan:g, mg:g/v*100, util:g-GASTOS}; }
+  function caja(m){ var c=11e6; for(var i=0;i<=m;i++){ var x=mes2(i); c+= x.util*0.85 - 3.6e6 - (i===3?10e6:0); } return c; }
+
+  function kpis2(){
+    var a=mes2(st2.m), p=st2.m>0?mes2(st2.m-1):null, cj=caja(st2.m), cjp=st2.m>0?caja(st2.m-1):null;
+    function d(cur,prev,pts){ if(prev==null) return '<span class="delta" style="color:var(--txt2)">Primer mes del período</span>';
+      var diff=pts?cur-prev:(cur/prev-1)*100, up=diff>=0;
+      return '<span class="delta '+(up?'up':'down')+'">'+(up?'▲ +':'▼ ')+diff.toFixed(1).replace(".",",")+(pts?' pts':'%')+' vs. mes anterior</span>'; }
+    var dias=Math.round(cj/(GASTOS/30));
+    document.getElementById("kpis2").innerHTML=[
+      ["Ventas del mes", clp(a.venta), d(a.venta,p&&p.venta)],
+      ["Margen bruto", a.mg.toFixed(1).replace(".",",")+"%", d(a.mg,p&&p.mg,true)],
+      ["Resultado después de gastos fijos", (a.util<0?"-":"")+clp(Math.abs(a.util)), d(a.util,p&&p.util)],
+      ["Caja disponible", clp(cj), '<span class="delta" style="color:var(--txt2)">Cubre '+dias+' días de gastos fijos</span>']
+    ].map(function(k){ return '<div class="kpi"><div class="lbl">'+k[0]+'</div><div class="val">'+k[1]+'</div>'+k[2]+'</div>'; }).join("");
+    var al=document.getElementById("alerta-caja"), e;
+    if(dias>=60) e={c:"var(--ok)",t:"Caja sana: más de 2 meses de gastos",i:'<path d="M20 6 9 17l-5-5"/>'};
+    else if(dias>=30) e={c:"var(--warn)",t:"Caja justa: entre 1 y 2 meses de gastos",i:'<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>'};
+    else e={c:"var(--critico)",t:"Caja en riesgo: menos de 1 mes de gastos",i:'<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/>'};
+    al.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="'+e.c+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+e.i+'</svg>'+e.t;
+  }
+
+  function columnas(){
+    var box=document.getElementById("g-col"), W=Math.max(300,box.clientWidth||560), H=Math.round(Math.min(260,Math.max(210,W*0.42))), ml=40,mr=10,mt=18,mb=28, iw=W-ml-mr, ih=H-mt-mb;
+    var M=MESES.map(function(_,m){return mes2(m);}), max=Math.ceil(Math.max.apply(null,M.map(function(x){return x.venta;}))/2e7)*2e7;
+    var y=function(v){return mt+ih-v/max*ih;}, slot=iw/MESES.length, bw=Math.min(26,(slot-14)/2);
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Ventas y ganancia por mes de enero a junio">';
+    for(var g=0; g<=max; g+=2e7){ s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="var(--grid)"/><text x="'+(ml-8)+'" y="'+(y(g)+4)+'" text-anchor="end" font-size="11" fill="var(--txt2)">'+Math.round(g/1e6)+'M</text>'; }
+    function col(x0,v,c,op){ var h=Math.max(2,y(0)-y(v)), yy=y(v); return '<path d="M'+x0+' '+y(0)+' V'+(yy+4)+' a4 4 0 0 1 4 -4 h'+(bw-8)+' a4 4 0 0 1 4 4 V'+y(0)+' Z" fill="'+c+'" opacity="'+op+'"/>'; }
+    M.forEach(function(x,i){ var cx=ml+slot*i+slot/2, sel=i===st2.m, op=sel?1:0.5;
+      s+='<g class="colg" data-i="'+i+'" style="cursor:pointer"><rect x="'+(ml+slot*i)+'" y="'+mt+'" width="'+slot+'" height="'+ih+'" fill="transparent"/>';
+      s+=col(cx-bw-1,x.venta,"var(--serie-1)",op)+col(cx+1,x.gan,"var(--serie-2)",op);
+      s+='<text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle" font-size="11.5" fill="'+(sel?'var(--txt)':'var(--txt2)')+'" font-weight="'+(sel?700:400)+'">'+MESES[i]+'</text>';
+      if(sel){ s+='<text x="'+(cx-bw/2-1)+'" y="'+(y(x.venta)-6)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--txt)">'+(x.venta/1e6).toFixed(0)+'M</text><text x="'+(cx+bw/2+1)+'" y="'+(y(x.gan)-6)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--txt)">'+(x.gan/1e6).toFixed(0)+'M</text>'; }
+      s+='</g>'; });
+    s+='</svg>'; box.innerHTML=s;
+    var svg=box.querySelector("svg"), tip=document.getElementById("tip-col");
+    svg.querySelectorAll(".colg").forEach(function(g){
+      g.addEventListener("mousemove",function(ev){ var x=M[+g.dataset.i]; tip.innerHTML='<b>'+MESES[+g.dataset.i]+'</b><br>Ventas: '+clp(x.venta)+'<br>Ganancia: '+clp(x.gan)+' ('+x.mg.toFixed(1).replace(".",",")+'%)';
+        var pr=svg.parentNode.getBoundingClientRect(); tip.style.left=Math.min(pr.width-170, ev.clientX-pr.left+12)+"px"; tip.style.top=(ev.clientY-pr.top-70)+"px"; tip.style.opacity=1; });
+      g.addEventListener("mouseleave",function(){ tip.style.opacity=0; });
+      g.addEventListener("click",function(){ st2.m=+g.dataset.i; render2(); });
+    });
+  }
+
+  function margen(){
+    var a=mes2(st2.m), d=a.lineas.slice().sort(function(x,y){return y.mg-x.mg;});
+    var box=document.getElementById("g-margen"), W=Math.max(300,box.clientWidth||420), rowH=28, gap=8, ml=104, mr=50, mt=6, H=mt+d.length*(rowH+gap)+18, iw=W-ml-mr;
+    var max=45, x=function(v){return ml+v/max*iw;};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Margen por línea de producto en '+MESES[st2.m]+'">';
+    s+='<line x1="'+x(a.mg)+'" x2="'+x(a.mg)+'" y1="'+(mt-4)+'" y2="'+(H-16)+'" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    s+='<text x="'+x(a.mg)+'" y="'+(H-2)+'" text-anchor="middle" font-size="11" fill="var(--txt2)">Promedio '+a.mg.toFixed(0)+'%</text>';
+    d.forEach(function(r,i){ var yy=mt+i*(rowH+gap), w=Math.max(4,x(r.mg)-ml);
+      s+='<g class="mg" data-i="'+i+'"><rect x="0" y="'+(yy-gap/2)+'" width="'+W+'" height="'+(rowH+gap)+'" fill="transparent"/>';
+      s+='<text x="'+(ml-10)+'" y="'+(yy+rowH/2+4)+'" text-anchor="end" font-size="12" fill="var(--txt)">'+r.n+'</text>';
+      s+='<path d="M'+ml+' '+yy+' h'+(w-4)+' a4 4 0 0 1 4 4 v'+(rowH-8)+' a4 4 0 0 1 -4 4 h-'+(w-4)+' z" fill="var(--serie-2)" opacity="'+(r.mg>=a.mg?1:0.55)+'"/>';
+      s+='<text x="'+(ml+w+6)+'" y="'+(yy+rowH/2+4)+'" font-size="12" font-weight="700" fill="var(--txt)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">'+r.mg.toFixed(0)+'%</text></g>'; });
+    s+='</svg>'; box.innerHTML=s;
+    document.getElementById("sub-margen").textContent=MESES[st2.m]+" · línea punteada = margen promedio del negocio";
+    var svg=box.querySelector("svg"), tip=document.getElementById("tip-margen");
+    svg.querySelectorAll(".mg").forEach(function(g){
+      g.addEventListener("mousemove",function(ev){ var r=d[+g.dataset.i]; tip.innerHTML='<b>'+r.n+'</b><br>Ventas: '+clp(r.venta)+'<br>Ganancia: '+clp(r.gan)+' · '+r.mg.toFixed(1).replace(".",",")+'%';
+        var pr=svg.parentNode.getBoundingClientRect(); tip.style.left=Math.min(pr.width-180, ev.clientX-pr.left+12)+"px"; tip.style.top=(ev.clientY-pr.top-70)+"px"; tip.style.opacity=1; });
+      g.addEventListener("mouseleave",function(){ tip.style.opacity=0; });
+    });
+  }
+
+  function tabla2(){
+    var a=mes2(st2.m), d=a.lineas.slice().sort(function(x,y){return y.venta-x.venta;});
+    document.getElementById("tabla2").innerHTML=d.map(function(r){ var peso=r.venta/a.venta*100;
+      return '<tr><td>'+r.n+'</td><td class="num">'+clp(r.venta)+'</td><td class="num">'+clp(r.gan)+'</td><td class="num">'+r.mg.toFixed(1).replace(".",",")+'%</td><td class="num">'+peso.toFixed(0)+'%<span class="barrita"><span style="width:'+Math.min(100,peso*2)+'%;background:var(--serie-1)"></span></span></td></tr>'; }).join("");
+    var mayorV=d[0], porMg=a.lineas.slice().sort(function(x,y){return y.mg-x.mg;}), p=st2.m>0?mes2(st2.m-1):null;
+    var t='<b>Lectura de '+MESES[st2.m]+':</b> ';
+    t+= a.util>=0 ? 'después de pagar los gastos fijos quedan <b>'+clp(a.util)+'</b>. ' : 'las ventas no alcanzan a cubrir los gastos fijos: faltan <b>'+clp(-a.util)+'</b>. ';
+    t+='<b>'+mayorV.n+'</b> es lo que más vendes ('+(mayorV.venta/a.venta*100).toFixed(0)+'% de las ventas), pero deja el margen más bajo ('+mayorV.mg.toFixed(0)+'%). ';
+    t+='Lo que más ganancia deja por cada peso vendido es <b>'+porMg[0].n+'</b> ('+porMg[0].mg.toFixed(0)+'%).';
+    if(p && a.mg<p.mg-0.5) t+=' Ojo: el margen bajó '+(p.mg-a.mg).toFixed(1).replace(".",",")+' pts respecto al mes anterior.';
+    var dias=Math.round(caja(st2.m)/(GASTOS/30)); if(st2.m>=3 && dias<60) t+=' La compra de stock de invierno en abril dejó la caja en '+dias+' días de gastos: conviene vigilarla hasta la primavera.';
+    document.getElementById("lectura2").innerHTML=t;
+  }
+
+  function filtros2(){ seg(document.getElementById("f2-mes"), MESES.map(function(n,i){return {k:i,n:n};}), st2.m, function(k){ st2.m=+k; render2(); }); }
+  function render2(){ filtros2(); kpis2(); columnas(); margen(); tabla2(); }
+
+  // pestañas
+  var tabs=[document.getElementById("tb-1"),document.getElementById("tb-2")], paneles=[document.getElementById("tp-1"),document.getElementById("tp-2")];
+  function activar(i,foco){ tabs.forEach(function(t,j){ t.setAttribute("aria-selected", j===i); t.tabIndex = j===i?0:-1; paneles[j].hidden = j!==i; });
+    if(i===1) render2(); else { linea(); barras(); } if(foco) tabs[i].focus(); }
+  tabs.forEach(function(t,i){ t.addEventListener("click",function(){ activar(i); });
+    t.addEventListener("keydown",function(e){ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ e.preventDefault(); activar(i===0?1:0,true); } }); });
+  window.addEventListener("resize", function(){ if(!paneles[1].hidden){ clearTimeout(rt); rt=setTimeout(function(){ columnas(); margen(); },150); } });
+
 })();
 </script>
 </body>
