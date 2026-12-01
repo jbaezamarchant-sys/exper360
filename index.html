@@ -106,7 +106,7 @@
     </sc-if>
   </header>
 
-  <section id="inicio" style="position:relative;isolation:isolate;padding:clamp(48px,7vw,88px) 0 0">
+  <section id="inicio" style="position:relative;isolation:isolate;padding:clamp(36px,5vw,60px) 0 0">
     <span aria-hidden="true" style="position:absolute;inset:-120px 0 -80px;z-index:-1;overflow:hidden;pointer-events:none;display:block">
       <span data-gira="" style="position:absolute;top:-18%;right:-8%;width:min(760px,88%);aspect-ratio:1;border-radius:999px;background:radial-gradient(circle, rgba(37,99,235,0.52) 0%, rgba(37,99,235,0.20) 40%, rgba(37,99,235,0) 70%);filter:blur(28px);animation:deriva 22s ease-in-out infinite"></span>
       <span data-gira="" style="position:absolute;bottom:-14%;left:-14%;width:min(620px,78%);aspect-ratio:1;border-radius:999px;background:radial-gradient(circle, rgba(0,212,170,0.34) 0%, rgba(0,212,170,0.11) 44%, rgba(0,212,170,0) 72%);filter:blur(34px);animation:deriva 28s ease-in-out infinite reverse"></span>
@@ -192,7 +192,7 @@
   </section>
 
   <sc-if value="{{ mostrarLey }}" hint-placeholder-val="{{ true }}">
-  <section id="ley" style="margin-top:clamp(48px,7vw,88px);background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(48px,7vw,88px) 0">
+  <section id="ley" style="margin-top:clamp(36px,5vw,60px);background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(36px,5vw,60px) 0">
     <div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px)">
 
       <div style="max-width:760px">
@@ -261,7 +261,7 @@
   </section>
   </sc-if>
 
-  <section id="ecosistema" style="max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(16px,4vw,32px) 0">
+  <section id="ecosistema" style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,4vw,32px) 0">
     <span style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--brand)">Servicios</span>
     <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.14;letter-spacing:-0.025em;margin:12px 0 12px;max-width:720px;text-wrap:pretty">Tres áreas, un solo equipo</h2>
     <p style="margin:0 0 40px;max-width:640px;font-size:17px;color:var(--txt2)">Atendemos lo que tu negocio necesita con un solo interlocutor: cómo tratas a tus clientes, las herramientas que usas y los números que te dicen si vas bien.</p>
@@ -324,9 +324,9 @@
     </div>
   </section>
 
-  <section id="soluciones" style="max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(16px,4vw,32px) 0">
+  <section id="soluciones" style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,4vw,32px) 0">
     <span style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--brand)">Cómo trabajamos</span>
-    <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.14;letter-spacing:-0.025em;margin:12px 0 34px;max-width:720px;text-wrap:pretty">Cómo trabajamos contigo</h2>
+    <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.14;letter-spacing:-0.025em;margin:12px 0 24px;max-width:720px;text-wrap:pretty">Cómo trabajamos contigo</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px">
       <sc-for list="{{ fases }}" as="f" hint-placeholder-count="4">
         <div style="border-top:2px solid var(--line);padding-top:20px">
@@ -336,23 +336,24 @@
         </div>
       </sc-for>
     </div>
-  </section>
-
-  <section style="max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(16px,4vw,32px) 0">
-    <span style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--brand)">Por qué Exper360</span>
-    <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.14;letter-spacing:-0.025em;margin:12px 0 34px;max-width:680px;text-wrap:pretty">Experiencia de verdad, cerca de ti</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px">
-      <sc-for list="{{ beneficios }}" as="b" hint-placeholder-count="3">
-        <div style="background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:28px 26px">
-          <h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:19px;letter-spacing:-0.015em;margin:0 0 10px">{{ b.titulo }}</h3>
-          <p style="margin:0;font-size:15px;color:var(--txt2)">{{ b.detalle }}</p>
+    <div style="margin-top:32px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,28px);display:flex;flex-wrap:wrap;align-items:center;gap:20px">
+      <div aria-hidden="true" style="flex:none;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--brand),var(--cx));color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:26px">JB</div>
+      <div style="flex:1;min-width:240px">
+        <span style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--brand)">Quién está detrás</span>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:19px;letter-spacing:-0.015em;margin:6px 0 6px">John Baeza Marchant</h3>
+        <p style="margin:0 0 12px;font-size:15px;color:var(--txt2)">Ingeniero en Control de Gestión. 22 años en Ripley y Banco Ripley, donde fue subgerente a cargo de los canales presencial, call center y digital, con metas de venta y KPI.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--txt)">22 años en ventas y atención</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--txt)">Desde Osorno para el sur</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--txt)">Resultados medibles</span>
         </div>
-      </sc-for>
+      </div>
     </div>
   </section>
 
 
-  <section id="trabajos" style="max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(16px,4vw,32px) 0">
+
+  <section id="trabajos" style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,4vw,32px) 0">
     <span style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--brand)">Trabajos realizados</span>
     <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.14;letter-spacing:-0.025em;margin:12px 0 14px;max-width:680px;text-wrap:pretty">Un proyecto que ya está funcionando</h2>
     <p style="margin:0 0 34px;max-width:640px;font-size:16px;color:var(--txt2)">Sitios web pensados para que el cliente escriba por WhatsApp, con formularios que cumplen la Ley 21.719 y conectados a Google.</p>
@@ -375,7 +376,7 @@
     </div>
   </section>
 
-  <section id="contacto" style="margin-top:clamp(56px,8vw,104px);background:var(--surf);border-top:1px solid var(--line);padding:clamp(48px,7vw,88px) 0">
+  <section id="contacto" style="margin-top:clamp(40px,5vw,64px);background:var(--surf);border-top:1px solid var(--line);padding:clamp(36px,5vw,60px) 0">
     <div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,56px);align-items:start">
       <div>
         <span style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--brand)">Conversemos</span>
